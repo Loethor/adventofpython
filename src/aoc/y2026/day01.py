@@ -13,7 +13,6 @@ def part1(text: str) -> int:
 
 def part2(text: str) -> int:
     counts = Counter(int(line) for line in text.split())
-    print(counts.most_common())
     return math.prod(id_ for id_, _ in counts.most_common()[-3:])
 
 

@@ -24,8 +24,28 @@ It is a modernized version of my [previous repo](https://github.com/Loethor/adve
 3. Run `uv sync`. It installs Python 3.15 if needed, creates the virtual environment and installs the dependencies.
 
 ## Usage
-- Run the tests: `uv run pytest`
-- Lint the code: `uv run ruff check`
+Run a day's solution. It prints the answers for that day, downloading the input first if it isn't saved yet:
+
+```
+uv run python -m aoc.y2026.day01
+```
+
+Change the day in the module path to run another day. So far this works for 2026 days only. The 2023 modules can't be run directly yet.
+
+Download an input without solving the day:
+
+```
+uv run python -m aoc.inputs 2026 1
+```
+
+Run the tests and the linter:
+
+```
+uv run pytest                              # all tests
+uv run pytest tests/y2026/test_day01.py    # one day
+uv run pytest -k part1                     # tests whose name contains "part1"
+uv run ruff check
+```
 
 ## Input
 Following the [Advent of Code FAQ](https://adventofcode.com/about), puzzle inputs are not shared, so `inputs/` is ignored by git. Inputs live in `inputs/<year>/day<NN>.txt`.
